@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "nekoessentials",
+  "version": "${version}",
+  "name": "NekoEssentials (NekoCraft local port)",
+  "description": "Server-only NekoCraft commands, legacy home import and advancement hooks for Minecraft 26.4.1.",
+  "authors": [
+    "BBleae"
+  ],
+  "license": "CC0-1.0",
+  "environment": "server",
+  "entrypoints": {
+    "server": [
+      "net.nekocraft.NekoEssentials"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.4.1",
+    "java": ">=25",
+    "fabric-api": "*",
+    "carpet": ">=26.4.1",
+    "fabric-permissions-api-v0": ">=0.7.2",
+    "huskhomes": "4.11.2-deda09a",
+    "luckperms": ">=5.5.106",
+    "fabric-language-kotlin": ">=1.14.4"
+  },
+  "icon": "assets/nekoessentials/icon.png",
+  "contact": {
+    "sources": "https://github.com/BBleae/NekoEssentials"
+  },
+  "mixins": [
+    "nekoessentials.mixins.json"
+  ]
+}

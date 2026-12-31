@@ -1,0 +1,47 @@
+plugins {
+    id 'java'
+    id 'org.jetbrains.kotlin.jvm' version '2.5.0'
+}
+group = 'net.nekocraft'
+version = project.mod_version
+repositories { mavenCentral() }
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+kotlin { jvmToolchain(25) }
+
+// Since 26.1 the dedicated server uses unobfuscated names. Compile against the
+// exact jars of an initialized instance, including its embedded Fabric libraries.
+// No world, player files, credentials or mods are bundled into the output.
+def server = file(providers.gradleProperty('serverDir').getOrElse('../../fabric-server'))
+def embedded = file(providers.gradleProperty('processedDir').getOrElse(new File(server,'.fabric/processedMods').absolutePath))
+// Older MC installations retain incompatible authlib, Brigadier and Fabric versions.
+def mcLibs = file("libraries-26.4.1.txt").readLines("UTF-8").findAll { it }.collect {
+    new File(server, "libraries/" + it)
+}
+def missing = mcLibs.findAll { !it.isFile() }
+if (!missing.isEmpty()) throw new GradleException("Missing pinned Minecraft libraries: " + missing*.name)
+dependencies {
+    compileOnly fileTree(dir: new File(server, 'versions/26.4.1'), include: '*.jar')
+    compileOnly files(mcLibs)
+    compileOnly fileTree(dir: new File(server, 'mods'), include: '*.jar', exclude: ['nekoessentials-*.jar','NekoEssentials*.jar'])
+    compileOnly fileTree(dir: embedded, include: '*.jar', exclude: ['nekoessentials-*.jar'])
+}
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+    options.compilerArgs += '-proc:none'
+}
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand version: project.version }
+}
+jar {
+    from('../LICENSE') { rename { 'LICENSE_nekoessentials' } }
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+wrapper {
+    gradleVersion = '9.5.0'
+    distributionSha256Sum = '553c78f50dafcd54d65b9a444649057857469edf836431389695608536d6b746'
+}

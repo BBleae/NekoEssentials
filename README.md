@@ -1,5 +1,18 @@
 # NekoEssentials
 
+## Minecraft 26.4.1 · Fabric dedicated server
+
+The [26.4.1 server port](server-26.4.1/README.md) has its own Gradle project. It requires JDK 25 and an initialized Fabric 26.4.1 server with the [listed dependencies](server-26.4.1/src/main/resources/fabric.mod.json).
+
+```sh
+cd server-26.4.1
+./gradlew --no-daemon jar -PserverDir=/path/to/initialized-server
+```
+
+The server mod is written to `server-26.4.1/build/libs/`. The root Gradle project and the documentation below cover the original 1.21.5 version.
+
+## Minecraft 1.21.5
+
 Welcome to NekoEssentials! 🐾
 
 NekoEssentials is a Fabric mod for Minecraft designed to enhance your server experience by adding a collection of useful commands and delightful features. Whether you're a server administrator or a player, NekoEssentials aims to make your Minecraft life easier and more fun!

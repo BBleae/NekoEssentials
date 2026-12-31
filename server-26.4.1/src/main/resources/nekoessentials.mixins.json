@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "net.nekocraft.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "server": ["MixinServerPlayNetworkHandler"],
+  "injectors": {"defaultRequire": 1}
+}
